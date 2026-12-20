@@ -1,10 +1,12 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 
 const GREETING = 'Well hey there welcome'
 const LETTER_STAGGER_S = 0.04
 const WAVES = 3
 const WAVE_STAGGER_S = 0.15
 const REPLAYS_BEFORE_TIP = 2
+const REPLAYS_BEFORE_PARTY = 5
+const TIP_TONES = ['blue', 'purple', 'green', 'peach', 'pink']
 
 export default function WelcomeHeader() {
   const words = GREETING.split(' ')
@@ -65,7 +67,20 @@ export default function WelcomeHeader() {
             </span>
           ))}
           {run > REPLAYS_BEFORE_TIP && (
-            <span className="welcome-header__tip">ok someone is having fun</span>
+            <span
+              className="welcome-header__tip"
+              style={
+                {
+                  '--tip-bg': `var(--color-work-${
+                    TIP_TONES[(run - REPLAYS_BEFORE_TIP - 1) % TIP_TONES.length]
+                  })`,
+                } as CSSProperties
+              }
+            >
+              {run > REPLAYS_BEFORE_PARTY
+                ? "ok let's have a party 🪩🪩🪩"
+                : 'ok someone is having fun'}
+            </span>
           )}
         </span>
       </p>

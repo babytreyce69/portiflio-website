@@ -13,7 +13,6 @@
   --color-work-green: #c9e1b4;
   --color-work-peach: #ffd9b5;
   --color-work-pink: #ffc7c0;
-  --color-accent: #ffd23f;
 
   --radius-card: 12px;
   --radius-pill: 12px;
@@ -151,7 +150,7 @@ body {
     z-index: 1;
     padding: 8px 14px;
     border-radius: 999px;
-    background: var(--color-accent);
+    background: var(--tip-bg);
     color: var(--color-ink);
     box-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
     font-size: var(--text-body);
@@ -168,7 +167,7 @@ body {
     bottom: 100%;
     right: 24px;
     border: 6px solid transparent;
-    border-bottom-color: var(--color-accent);
+    border-bottom-color: var(--tip-bg);
   }
 
   .welcome-header__wave {
