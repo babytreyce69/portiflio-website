@@ -367,6 +367,92 @@ body {
     color: var(--color-cream);
   }
 
+  .work-subtitle .text-link {
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+  }
+
+  .contact-modal {
+    box-sizing: border-box;
+    width: min(420px, calc(100vw - 32px));
+    margin: auto;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-card);
+    background: var(--color-panel);
+    color: var(--color-cream);
+    box-shadow: 0 24px 64px rgb(0 0 0 / 0.5);
+  }
+
+  .contact-modal::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+
+  .contact-modal[open] {
+    animation: contact-modal-in 160ms ease-out;
+  }
+
+  .contact-modal__panel {
+    padding: 24px;
+  }
+
+  .contact-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .contact-modal__title {
+    margin: 0;
+    font-size: var(--text-title);
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .contact-modal__close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .contact-modal__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .contact-modal__row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .contact-modal__row dt {
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+    opacity: 0.7;
+  }
+
+  .contact-modal__row dd {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    overflow-wrap: anywhere;
+  }
+
   .work-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -497,6 +583,17 @@ body {
       transform: none;
       transition: opacity 200ms ease;
     }
+
+    .contact-modal[open] {
+      animation: none;
+    }
+  }
+}
+
+@keyframes contact-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
   }
 }
 

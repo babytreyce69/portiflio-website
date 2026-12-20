@@ -1,3 +1,6 @@
+import { useState } from 'react'
+import ContactModal from './ContactModal'
+
 type WorkCard = {
   id: string
   label: string
@@ -66,12 +69,21 @@ const workCards: WorkCard[] = [
 ]
 
 export default function CardColumn() {
+  const [contactOpen, setContactOpen] = useState(false)
+
   return (
     <section className="work-column">
       <div className="work-header">
-        <h2 className="work-title">Recent work</h2>
+        <h2 className="work-title">Portfolio preview</h2>
         <p className="work-subtitle">
-          For a more in depth case studies of my work, feel free to reach out
+          For a full portfolio feel free to{' '}
+          <button
+            type="button"
+            className="text-link"
+            onClick={() => setContactOpen(true)}
+          >
+            reach out
+          </button>
         </p>
       </div>
 
@@ -109,6 +121,7 @@ export default function CardColumn() {
           </figure>
         ))}
       </div>
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </section>
   )
 }
