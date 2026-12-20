@@ -421,11 +421,11 @@ body {
     max-width: calc(100% - 32px);
     padding: 8px 14px 8px 10px;
     border-radius: 999px;
-    background: var(--color-cream);
-    color: var(--color-ink);
-    font-size: 14px;
+    background: var(--color-panel);
+    color: var(--color-cream);
+    font-size: var(--text-body);
     font-weight: 500;
-    line-height: 1.3;
+    line-height: var(--leading-body);
     opacity: 0;
     transform: translateY(8px);
     transition:
