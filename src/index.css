@@ -377,7 +377,9 @@ body {
 
   .contact-modal {
     box-sizing: border-box;
-    width: min(420px, calc(100vw - 32px));
+    width: min(320px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    aspect-ratio: 3 / 4;
     margin: auto;
     padding: 0;
     border: none;
@@ -395,7 +397,15 @@ body {
     animation: contact-modal-in 160ms ease-out;
   }
 
+  .contact-modal[open] {
+    display: flex;
+  }
+
   .contact-modal__panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
     padding: 24px;
   }
 
