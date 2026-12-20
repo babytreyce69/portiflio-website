@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties } from 'react'
+import { useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 
 const GREETING = 'Well hey there welcome'
 const LETTER_STAGGER_S = 0.04
@@ -17,6 +17,12 @@ export default function WelcomeHeader() {
   const [run, setRun] = useState(0)
   const playing = useRef(true)
   const lastWave = useRef<HTMLSpanElement>(null)
+  const tip = useRef<HTMLSpanElement>(null)
+  const [hovering, setHovering] = useState(false)
+
+  const showTip = hovering && run > REPLAYS_BEFORE_TIP
+  const tipTone =
+    TIP_TONES[Math.max(0, run - REPLAYS_BEFORE_TIP - 1) % TIP_TONES.length]
 
   const replay = () => {
     if (playing.current) return
@@ -24,8 +30,26 @@ export default function WelcomeHeader() {
     setRun((r) => r + 1)
   }
 
+  const followMouse = (e: MouseEvent<HTMLElement>) => {
+    const el = tip.current
+    if (!el) return
+    const box = e.currentTarget.getBoundingClientRect()
+    const x = e.clientX - box.left
+    el.style.setProperty('--tip-x', `${x}px`)
+    el.style.setProperty('--tip-y', `${e.clientY - box.top}px`)
+    el.toggleAttribute('data-flip', x + el.offsetWidth + 24 > box.width)
+  }
+
   return (
-    <header className="layout__masthead welcome-header">
+    <header
+      className="layout__masthead welcome-header"
+      onMouseEnter={(e) => {
+        setHovering(true)
+        followMouse(e)
+      }}
+      onMouseMove={followMouse}
+      onMouseLeave={() => setHovering(false)}
+    >
       <h2 className="sr-only">Well hey there, welcome!</h2>
       <p
         key={run}
@@ -66,24 +90,18 @@ export default function WelcomeHeader() {
               👋
             </span>
           ))}
-          {run > REPLAYS_BEFORE_TIP && (
-            <span
-              className="welcome-header__tip"
-              style={
-                {
-                  '--tip-bg': `var(--color-work-${
-                    TIP_TONES[(run - REPLAYS_BEFORE_TIP - 1) % TIP_TONES.length]
-                  })`,
-                } as CSSProperties
-              }
-            >
-              {run > REPLAYS_BEFORE_PARTY
-                ? "ok let's have a party 🪩🪩🪩"
-                : 'ok someone is having fun'}
-            </span>
-          )}
         </span>
       </p>
+      <span
+        ref={tip}
+        className={`welcome-header__tip${showTip ? ' is-visible' : ''}`}
+        aria-hidden="true"
+        style={{ '--tip-bg': `var(--color-work-${tipTone})` } as CSSProperties}
+      >
+        {run > REPLAYS_BEFORE_PARTY
+          ? "ok let's have a party 🪩🪩🪩"
+          : 'ok someone is having fun'}
+      </span>
     </header>
   )
 }
