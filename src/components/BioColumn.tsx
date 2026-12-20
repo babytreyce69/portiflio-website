@@ -33,7 +33,7 @@ const outsideLinks = [
 ] as const
 
 export default function BioColumn() {
-  const avatarSrc = `${import.meta.env.BASE_URL}assets/avatar.png`
+  const avatarSrc = `${import.meta.env.BASE_URL}assets/avatar-photo.jpg`
 
   return (
     <aside className="bio-column">
@@ -41,7 +41,7 @@ export default function BioColumn() {
         <img
           className="bio-avatar"
           src={avatarSrc}
-          alt="Illustration of Treyce Meredith"
+          alt="Photo of Treyce Meredith"
           width={115}
           height={115}
         />
