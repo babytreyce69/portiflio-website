@@ -406,6 +406,24 @@ body {
     background: transparent;
   }
 
+  .work-card__logo {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: #fff;
+    box-shadow: 0 1px 6px rgb(0 0 0 / 0.15);
+  }
+
+  .work-card__logo img {
+    width: 16px;
+    height: 16px;
+  }
+
   .work-card__caption {
     position: absolute;
     left: 16px;

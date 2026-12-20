@@ -3,10 +3,21 @@ type WorkCard = {
   label: string
   src: string
   tone: 'blue' | 'purple' | 'green' | 'peach' | 'pink'
+  brand: Brand
   wide?: boolean
   media?: 'image' | 'video'
   poster?: string
 }
+
+type Brand = 'mercury' | 'dropbox'
+
+const brandNames: Record<Brand, string> = {
+  mercury: 'Mercury',
+  dropbox: 'Dropbox',
+}
+
+const logo = (brand: Brand) =>
+  `${import.meta.env.BASE_URL}assets/logos/${brand}.svg`
 
 const asset = (name: string) =>
   `${import.meta.env.BASE_URL}assets/work/${name}`
@@ -18,6 +29,7 @@ const workCards: WorkCard[] = [
     src: asset('mercury-plus.mp4'),
     poster: asset('mercury-plus-poster.jpg'),
     tone: 'blue',
+    brand: 'mercury',
     wide: true,
     media: 'video',
   },
@@ -26,6 +38,7 @@ const workCards: WorkCard[] = [
     label: 'Mobile optimized onboarding',
     src: asset('phones.png'),
     tone: 'purple',
+    brand: 'mercury',
     wide: true,
   },
   {
@@ -33,18 +46,21 @@ const workCards: WorkCard[] = [
     label: 'Account management redesign',
     src: asset('account.png'),
     tone: 'green',
+    brand: 'dropbox',
   },
   {
     id: 'trial',
     label: 'Free trial upsells',
     src: asset('trial.png'),
     tone: 'peach',
+    brand: 'dropbox',
   },
   {
     id: 'dropbox',
     label: 'Individual to team upsells',
     src: asset('dropbox.png'),
     tone: 'pink',
+    brand: 'dropbox',
     wide: true,
   },
 ]
@@ -82,6 +98,9 @@ export default function CardColumn() {
             ) : (
               <img src={card.src} alt="" className="work-card__media" />
             )}
+            <span className="work-card__logo">
+              <img src={logo(card.brand)} alt={brandNames[card.brand]} />
+            </span>
             <figcaption className="work-card__caption">{card.label}</figcaption>
           </figure>
         ))}
