@@ -5,7 +5,8 @@ import tailwindcss from '@tailwindcss/vite'
 // https://vite.dev/config/
 export default defineConfig(({ command }) => ({
   plugins: [react(), tailwindcss()],
-  base: command === 'build' ? '/portiflio-website/' : '/',
+  // GitHub Pages serves the site from a sub-path; Vercel (VERCEL=1) serves it from the root.
+  base: command === 'build' && !process.env.VERCEL ? '/portiflio-website/' : '/',
   server: {
     host: true,
     allowedHosts: true,
