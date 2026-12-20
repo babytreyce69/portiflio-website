@@ -151,6 +151,7 @@ body {
     display: inline-block;
     transform-origin: 70% 70%;
     animation: welcome-wave 1.8s ease-in-out infinite;
+    animation-delay: calc(var(--wave-index, 0) * 0.15s);
   }
 
   @media (prefers-reduced-motion: reduce) {

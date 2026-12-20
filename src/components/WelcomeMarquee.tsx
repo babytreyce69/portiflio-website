@@ -9,7 +9,11 @@ function MarqueeGroup() {
           Well hey there welcome
           <span className="welcome-marquee__waves">
             {Array.from({ length: WAVES }, (_, j) => (
-              <span key={j} className="welcome-marquee__wave">
+              <span
+                key={j}
+                className="welcome-marquee__wave"
+                style={{ '--wave-index': j } as React.CSSProperties}
+              >
                 👋
               </span>
             ))}
