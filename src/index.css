@@ -112,51 +112,40 @@ body {
     }
   }
 
-  .welcome-marquee {
-    margin-inline: calc(-1 * var(--site-padding-x));
-    overflow: hidden;
-    user-select: none;
-  }
-
-  .welcome-marquee__track {
-    display: flex;
-    width: max-content;
-    animation: welcome-marquee-scroll 90s linear infinite;
-  }
-
-  .welcome-marquee__group {
-    display: flex;
-    flex-shrink: 0;
-  }
-
-  .welcome-marquee__item {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25em;
-    padding-right: 0.6em;
+  .welcome-header__text {
+    margin: 0;
     font-size: clamp(25px, 4.68vw, 66px);
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;
-    white-space: nowrap;
     color: var(--color-cream);
+    user-select: none;
   }
 
-  .welcome-marquee__waves {
+  .welcome-header__letter {
+    display: inline-block;
+    animation: welcome-letter-hop 0.7s ease-out both;
+  }
+
+  .welcome-header__word {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .welcome-header__waves {
     display: inline-flex;
     gap: 0.1em;
   }
 
-  .welcome-marquee__wave {
+  .welcome-header__wave {
     display: inline-block;
     transform-origin: 70% 70%;
-    animation: welcome-wave 1.8s ease-in-out infinite;
-    animation-delay: calc(var(--wave-index, 0) * 0.15s);
+    animation: welcome-wave 1.8s ease-in-out both;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .welcome-marquee__track,
-    .welcome-marquee__wave {
+    .welcome-header__letter,
+    .welcome-header__wave {
       animation: none;
     }
   }
@@ -417,14 +406,22 @@ body {
   }
 }
 
-
-@keyframes welcome-marquee-scroll {
-  from {
-    transform: translateX(0);
+@keyframes welcome-letter-hop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
   }
 
-  to {
-    transform: translateX(-50%);
+  30% {
+    transform: translateY(-0.31em) rotate(-6.6deg);
+  }
+
+  55% {
+    transform: translateY(0) rotate(5.5deg);
+  }
+
+  75% {
+    transform: translateY(-0.055em) rotate(-3.3deg);
   }
 }
 
@@ -437,15 +434,15 @@ body {
 
   10%,
   30% {
-    transform: rotate(14deg);
+    transform: rotate(15.4deg);
   }
 
   20%,
   40% {
-    transform: rotate(-8deg);
+    transform: rotate(-8.8deg);
   }
 
   50% {
-    transform: rotate(10deg);
+    transform: rotate(11deg);
   }
 }

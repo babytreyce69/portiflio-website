@@ -1,11 +1,11 @@
 import BioColumn from './components/BioColumn'
 import CardColumn from './components/CardColumn'
-import WelcomeMarquee from './components/WelcomeMarquee'
+import WelcomeHeader from './components/WelcomeHeader'
 
 function App() {
   return (
     <main className="layout">
-      <WelcomeMarquee />
+      <WelcomeHeader />
       <BioColumn />
       <CardColumn />
     </main>
