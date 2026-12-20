@@ -189,6 +189,50 @@ body {
     }
   }
 
+  .find-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--color-cream);
+    border-radius: 999px;
+    color: var(--color-cream);
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .social-link svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .social-link:hover,
+  .social-link:focus-visible {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  .social-link:focus-visible {
+    outline: 2px solid var(--color-cream);
+    outline-offset: 3px;
+  }
+
   .bio-avatar {
     display: block;
     width: 115px;
