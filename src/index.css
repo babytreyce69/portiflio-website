@@ -73,12 +73,12 @@ body {
 }
 
 ::selection {
-  background-color: var(--color-cream);
+  background-color: var(--selection-bg, var(--color-cream));
   color: var(--color-ink);
 }
 
 ::-moz-selection {
-  background-color: var(--color-cream);
+  background-color: var(--selection-bg, var(--color-cream));
   color: var(--color-ink);
 }
 
