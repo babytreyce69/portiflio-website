@@ -1,75 +1,11 @@
 import { useState } from 'react'
 import ContactModal from './ContactModal'
-
-type WorkCard = {
-  id: string
-  label: string
-  src: string
-  tone: 'blue' | 'purple' | 'green' | 'peach' | 'pink'
-  brand: Brand
-  wide?: boolean
-  media?: 'image' | 'video'
-  poster?: string
-}
-
-type Brand = 'mercury' | 'dropbox'
-
-const brandNames: Record<Brand, string> = {
-  mercury: 'Mercury',
-  dropbox: 'Dropbox',
-}
-
-const logo = (brand: Brand) =>
-  `${import.meta.env.BASE_URL}assets/logos/${brand}.svg`
-
-const asset = (name: string) =>
-  `${import.meta.env.BASE_URL}assets/work/${name}`
-
-const workCards: WorkCard[] = [
-  {
-    id: 'mercury',
-    label: 'Upsell banners',
-    src: asset('mercury-plus.mp4'),
-    poster: asset('mercury-plus-poster.jpg'),
-    tone: 'blue',
-    brand: 'mercury',
-    wide: true,
-    media: 'video',
-  },
-  {
-    id: 'phones',
-    label: 'Mobile optimized onboarding',
-    src: asset('phones.png'),
-    tone: 'purple',
-    brand: 'mercury',
-    wide: true,
-  },
-  {
-    id: 'account',
-    label: 'Account redesign',
-    src: asset('account.png'),
-    tone: 'green',
-    brand: 'dropbox',
-  },
-  {
-    id: 'trial',
-    label: 'Free trial upsells',
-    src: asset('trial.png'),
-    tone: 'peach',
-    brand: 'dropbox',
-  },
-  {
-    id: 'dropbox',
-    label: 'Individual to team upsells',
-    src: asset('dropbox.png'),
-    tone: 'pink',
-    brand: 'dropbox',
-    wide: true,
-  },
-]
+import Lightbox from './Lightbox'
+import { brandNames, logo, workCards } from './workCards'
 
 export default function CardColumn() {
   const [contactOpen, setContactOpen] = useState(false)
+  const [activeIndex, setActiveIndex] = useState<number | null>(null)
 
   return (
     <section className="work-column">
@@ -88,7 +24,7 @@ export default function CardColumn() {
       </div>
 
       <div className="work-grid">
-        {workCards.map((card) => (
+        {workCards.map((card, i) => (
           <figure
             key={card.id}
             className={`work-card work-card--${card.tone}${
@@ -110,6 +46,12 @@ export default function CardColumn() {
             ) : (
               <img src={card.src} alt="" className="work-card__media" />
             )}
+            <button
+              type="button"
+              className="work-card__open"
+              aria-label={`View ${card.label}`}
+              onClick={() => setActiveIndex(i)}
+            />
             <figcaption className="work-card__caption">
               <img
                 className="work-card__logo"
@@ -121,6 +63,12 @@ export default function CardColumn() {
           </figure>
         ))}
       </div>
+      <Lightbox
+        cards={workCards}
+        index={activeIndex}
+        onChange={setActiveIndex}
+        onClose={() => setActiveIndex(null)}
+      />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </section>
   )
