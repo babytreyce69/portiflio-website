@@ -184,7 +184,7 @@ body {
   .welcome-header__wave {
     display: inline-block;
     transform-origin: 70% 70%;
-    animation: welcome-wave 1.8s ease-in-out both;
+    animation: welcome-wave 1.2s ease-in-out both;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -520,22 +520,22 @@ body {
 
 @keyframes welcome-wave {
   0%,
-  60%,
+  90%,
   100% {
     transform: rotate(0deg);
   }
 
-  10%,
-  30% {
+  15%,
+  45% {
     transform: rotate(15.4deg);
   }
 
-  20%,
-  40% {
+  30%,
+  60% {
     transform: rotate(-8.8deg);
   }
 
-  50% {
+  75% {
     transform: rotate(11deg);
   }
 }
