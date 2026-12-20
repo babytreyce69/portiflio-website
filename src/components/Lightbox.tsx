@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { brandNames, logo, type WorkCard } from './workCards'
 
 type LightboxProps = {
@@ -18,6 +18,7 @@ export default function Lightbox({
 }: LightboxProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const touchStartX = useRef<number | null>(null)
+  const [loaded, setLoaded] = useState<ReadonlySet<string>>(new Set())
   const open = index !== null
 
   useEffect(() => {
@@ -37,12 +38,23 @@ export default function Lightbox({
     }
   }, [open])
 
+  useEffect(() => {
+    if (index === null) return
+    for (const step of [1, -1]) {
+      const neighbor = cards[(index + step + cards.length) % cards.length]
+      if (neighbor.media !== 'video') new Image().src = neighbor.src
+    }
+  }, [cards, index])
+
   const go = (step: number) => {
     if (index === null) return
     onChange((index + step + cards.length) % cards.length)
   }
 
   const card = index === null ? null : cards[index]
+  const ready = card ? loaded.has(card.id) : false
+  const markLoaded = (id: string) =>
+    setLoaded((prev) => (prev.has(id) ? prev : new Set(prev).add(id)))
 
   return (
     <dialog
@@ -80,6 +92,15 @@ export default function Lightbox({
     >
       {card && index !== null && (
         <>
+          <h2 className="lightbox__title">
+            <img
+              className="lightbox__title-logo"
+              src={logo(card.brand)}
+              alt={brandNames[card.brand]}
+            />
+            {card.label}
+          </h2>
+
           <button
             type="button"
             className="lightbox__button lightbox__close"
@@ -107,9 +128,20 @@ export default function Lightbox({
           </button>
 
           <div className="lightbox__stage">
+            {!ready && (
+              <span
+                className="lightbox__loader"
+                role="status"
+                aria-label="Loading"
+              >
+                <span aria-hidden="true">👋</span>
+              </span>
+            )}
             <figure
               key={card.id}
-              className={`lightbox__slide lightbox__slide--${card.tone}`}
+              className={`lightbox__slide lightbox__slide--${card.tone}${
+                ready ? '' : ' is-loading'
+              }`}
             >
               {card.media === 'video' ? (
                 <video
@@ -121,22 +153,24 @@ export default function Lightbox({
                   loop
                   playsInline
                   aria-label={card.label}
+                  ref={(el) => {
+                    if (el && el.readyState >= 2) markLoaded(card.id)
+                  }}
+                  onLoadedData={() => markLoaded(card.id)}
+                  onError={() => markLoaded(card.id)}
                 />
               ) : (
                 <img
                   className="lightbox__media"
                   src={card.src}
                   alt={card.label}
+                  ref={(el) => {
+                    if (el?.complete && el.naturalWidth) markLoaded(card.id)
+                  }}
+                  onLoad={() => markLoaded(card.id)}
+                  onError={() => markLoaded(card.id)}
                 />
               )}
-              <figcaption className="work-card__caption lightbox__badge">
-                <img
-                  className="work-card__logo"
-                  src={logo(card.brand)}
-                  alt={brandNames[card.brand]}
-                />
-                {card.label}
-              </figcaption>
             </figure>
           </div>
 
