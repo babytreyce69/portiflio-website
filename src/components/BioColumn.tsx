@@ -19,15 +19,15 @@ function TextLink({
 
 const outsideLinks = [
   {
-    label: 'Teaches on Maven',
+    label: 'Teaching on Maven',
     href: 'https://maven.com/p/016a24/designing-for-monetization',
   },
   {
-    label: 'Writes on Substack',
+    label: 'Writing on Substack',
     href: 'https://designingforneurodiversity.substack.com',
   },
   {
-    label: 'Speaks at conferences like Config',
+    label: 'Speaking at conferences and the like',
     href: 'https://www.youtube.com/watch?v=3aH--S3r9n4',
   },
 ] as const
@@ -88,7 +88,7 @@ export default function BioColumn() {
 
       <section className="panel">
         <div className="find-header">
-          <h2 className="bio-title">Find Treyce on</h2>
+          <h2 className="bio-title">Find Treyce</h2>
           <ul className="social-links">
             {socialLinks.map(({ label, href, path }) => (
               <li key={label}>
