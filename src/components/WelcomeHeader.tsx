@@ -8,6 +8,7 @@ const WAVE_STAGGER_S = 0.06
 const WAVE_S = 1.2
 const REPLAY_S = 1.75
 const REPLAYS_BEFORE_TIP = 2
+const REPLAYS_BEFORE_LOTS_OF_FUN = 4
 const REPLAYS_BEFORE_PARTY = 5
 const TIP_TONES = ['blue', 'purple', 'green', 'peach', 'pink']
 
@@ -109,7 +110,9 @@ export default function WelcomeHeader() {
       >
         {run > REPLAYS_BEFORE_PARTY
           ? "ok let's have a party 🪩🪩🪩"
-          : 'ok someone is having fun'}
+          : run > REPLAYS_BEFORE_LOTS_OF_FUN
+            ? "ok now someone's having a lot of fun"
+            : 'ok someone is having fun'}
       </span>
     </header>
   )

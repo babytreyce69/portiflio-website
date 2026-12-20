@@ -43,7 +43,7 @@ const workCards: WorkCard[] = [
   },
   {
     id: 'account',
-    label: 'Account management redesign',
+    label: 'Account redesign',
     src: asset('account.png'),
     tone: 'green',
     brand: 'dropbox',
