@@ -98,10 +98,14 @@ export default function CardColumn() {
             ) : (
               <img src={card.src} alt="" className="work-card__media" />
             )}
-            <span className="work-card__logo">
-              <img src={logo(card.brand)} alt={brandNames[card.brand]} />
-            </span>
-            <figcaption className="work-card__caption">{card.label}</figcaption>
+            <figcaption className="work-card__caption">
+              <img
+                className="work-card__logo"
+                src={logo(card.brand)}
+                alt={brandNames[card.brand]}
+              />
+              {card.label}
+            </figcaption>
           </figure>
         ))}
       </div>

@@ -406,30 +406,15 @@ body {
     background: transparent;
   }
 
-  .work-card__logo {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 28px;
-    border-radius: 999px;
-    background: #fff;
-    box-shadow: 0 1px 6px rgb(0 0 0 / 0.15);
-  }
-
-  .work-card__logo img {
-    width: 16px;
-    height: 16px;
-  }
-
   .work-card__caption {
     position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
     left: 16px;
     bottom: 16px;
     max-width: calc(100% - 32px);
-    padding: 8px 14px;
+    padding: 8px 14px 8px 10px;
     border-radius: 999px;
     background: var(--color-cream);
     color: var(--color-ink);
@@ -442,6 +427,12 @@ body {
       opacity 200ms ease,
       transform 200ms ease;
     pointer-events: none;
+  }
+
+  .work-card__logo {
+    flex: none;
+    width: 16px;
+    height: 16px;
   }
 
   .work-card:hover .work-card__caption {
