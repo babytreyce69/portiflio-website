@@ -92,15 +92,6 @@ export default function Lightbox({
     >
       {card && index !== null && (
         <>
-          <h2 className="lightbox__title">
-            <img
-              className="lightbox__title-logo"
-              src={logo(card.brand)}
-              alt={brandNames[card.brand]}
-            />
-            {card.label}
-          </h2>
-
           <button
             type="button"
             className="lightbox__button lightbox__close"
@@ -137,41 +128,51 @@ export default function Lightbox({
                 <span aria-hidden="true">👋</span>
               </span>
             )}
-            <figure
+            <div
               key={card.id}
-              className={`lightbox__slide lightbox__slide--${card.tone}${
-                ready ? '' : ' is-loading'
-              }`}
+              className={`lightbox__item${ready ? '' : ' is-loading'}`}
             >
-              {card.media === 'video' ? (
-                <video
-                  className="lightbox__media"
-                  src={card.src}
-                  poster={card.poster}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  aria-label={card.label}
-                  ref={(el) => {
-                    if (el && el.readyState >= 2) markLoaded(card.id)
-                  }}
-                  onLoadedData={() => markLoaded(card.id)}
-                  onError={() => markLoaded(card.id)}
-                />
-              ) : (
+              <h2 className="lightbox__title">
                 <img
-                  className="lightbox__media"
-                  src={card.src}
-                  alt={card.label}
-                  ref={(el) => {
-                    if (el?.complete && el.naturalWidth) markLoaded(card.id)
-                  }}
-                  onLoad={() => markLoaded(card.id)}
-                  onError={() => markLoaded(card.id)}
+                  className="lightbox__title-logo"
+                  src={logo(card.brand)}
+                  alt={brandNames[card.brand]}
                 />
-              )}
-            </figure>
+                {card.label}
+              </h2>
+              <figure
+                className={`lightbox__slide lightbox__slide--${card.tone}`}
+              >
+                {card.media === 'video' ? (
+                  <video
+                    className="lightbox__media"
+                    src={card.src}
+                    poster={card.poster}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    aria-label={card.label}
+                    ref={(el) => {
+                      if (el && el.readyState >= 2) markLoaded(card.id)
+                    }}
+                    onLoadedData={() => markLoaded(card.id)}
+                    onError={() => markLoaded(card.id)}
+                  />
+                ) : (
+                  <img
+                    className="lightbox__media"
+                    src={card.src}
+                    alt={card.label}
+                    ref={(el) => {
+                      if (el?.complete && el.naturalWidth) markLoaded(card.id)
+                    }}
+                    onLoad={() => markLoaded(card.id)}
+                    onError={() => markLoaded(card.id)}
+                  />
+                )}
+              </figure>
+            </div>
           </div>
 
           <button
