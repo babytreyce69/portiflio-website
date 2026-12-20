@@ -2,8 +2,11 @@ import { useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 
 const GREETING = 'Well hey there welcome'
 const LETTER_STAGGER_S = 0.04
+const LETTER_HOP_S = 0.7
 const WAVES = 3
 const WAVE_STAGGER_S = 0.15
+const WAVE_S = 1.8
+const REPLAY_S = 0.5
 const REPLAYS_BEFORE_TIP = 2
 const REPLAYS_BEFORE_PARTY = 5
 const TIP_TONES = ['blue', 'purple', 'green', 'peach', 'pink']
@@ -12,9 +15,11 @@ export default function WelcomeHeader() {
   const words = GREETING.split(' ')
   const letterCount = words.join('').length
   const waveDelay = letterCount * LETTER_STAGGER_S + 0.4
+  const loadS = waveDelay + (WAVES - 1) * WAVE_STAGGER_S + WAVE_S
   let letterIndex = 0
 
   const [run, setRun] = useState(0)
+  const speed = run === 0 ? 1 : REPLAY_S / loadS
   const playing = useRef(true)
   const lastWave = useRef<HTMLSpanElement>(null)
   const tip = useRef<HTMLSpanElement>(null)
@@ -70,7 +75,8 @@ export default function WelcomeHeader() {
                   key={l}
                   className="welcome-header__letter"
                   style={{
-                    animationDelay: `${letterIndex++ * LETTER_STAGGER_S}s`,
+                    animationDelay: `${letterIndex++ * LETTER_STAGGER_S * speed}s`,
+                    animationDuration: `${LETTER_HOP_S * speed}s`,
                   }}
                 >
                   {letter}
@@ -85,7 +91,10 @@ export default function WelcomeHeader() {
               key={j}
               ref={j === WAVES - 1 ? lastWave : undefined}
               className="welcome-header__wave"
-              style={{ animationDelay: `${waveDelay + j * WAVE_STAGGER_S}s` }}
+              style={{
+                animationDelay: `${(waveDelay + j * WAVE_STAGGER_S) * speed}s`,
+                animationDuration: `${WAVE_S * speed}s`,
+              }}
             >
               👋
             </span>
