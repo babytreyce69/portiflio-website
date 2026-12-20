@@ -121,7 +121,7 @@ body {
   .welcome-marquee__track {
     display: flex;
     width: max-content;
-    animation: welcome-marquee-scroll 72s linear infinite;
+    animation: welcome-marquee-scroll 90s linear infinite;
   }
 
   .welcome-marquee__group {
