@@ -87,6 +87,7 @@ body {
   .layout {
     box-sizing: border-box;
     width: 100%;
+    max-width: calc(1000px + 2 * var(--site-padding-x));
     margin-inline: auto;
     padding: var(--site-padding-top) var(--site-padding-x) 80px;
     overflow-x: clip;
