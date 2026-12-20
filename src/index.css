@@ -138,8 +138,36 @@ body {
   }
 
   .welcome-header__waves {
+    position: relative;
     display: inline-flex;
     gap: 0.1em;
+  }
+
+  .welcome-header__tip {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 1;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.35);
+    font-size: var(--text-body);
+    font-weight: 500;
+    line-height: var(--leading-body);
+    letter-spacing: normal;
+    white-space: nowrap;
+    animation: welcome-tip 3.6s ease both;
+  }
+
+  .welcome-header__tip::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    right: 24px;
+    border: 6px solid transparent;
+    border-bottom-color: var(--color-cream);
   }
 
   .welcome-header__wave {
@@ -150,7 +178,8 @@ body {
 
   @media (prefers-reduced-motion: reduce) {
     .welcome-header__letter,
-    .welcome-header__wave {
+    .welcome-header__wave,
+    .welcome-header__tip {
       animation: none;
     }
   }
@@ -457,6 +486,22 @@ body {
       transform: none;
       transition: opacity 200ms ease;
     }
+  }
+}
+
+@keyframes welcome-tip {
+  0% {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.92);
+  }
+  10%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
   }
 }
 

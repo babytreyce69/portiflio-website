@@ -1,7 +1,10 @@
+import { useRef, useState } from 'react'
+
 const GREETING = 'Well hey there welcome'
 const LETTER_STAGGER_S = 0.04
 const WAVES = 3
 const WAVE_STAGGER_S = 0.15
+const REPLAYS_BEFORE_TIP = 2
 
 export default function WelcomeHeader() {
   const words = GREETING.split(' ')
@@ -9,10 +12,30 @@ export default function WelcomeHeader() {
   const waveDelay = letterCount * LETTER_STAGGER_S + 0.4
   let letterIndex = 0
 
+  const [run, setRun] = useState(0)
+  const playing = useRef(true)
+  const lastWave = useRef<HTMLSpanElement>(null)
+
+  const replay = () => {
+    if (playing.current) return
+    playing.current = true
+    setRun((r) => r + 1)
+  }
+
   return (
     <header className="layout__masthead welcome-header">
       <h2 className="sr-only">Well hey there, welcome!</h2>
-      <p className="welcome-header__text" aria-hidden="true">
+      <p
+        key={run}
+        className="welcome-header__text"
+        aria-hidden="true"
+        onMouseEnter={replay}
+        onAnimationEnd={(e) => {
+          if (e.target === lastWave.current) {
+            playing.current = false
+          }
+        }}
+      >
         {words.map((word, w) => (
           <span key={w}>
             <span className="welcome-header__word">
@@ -34,12 +57,16 @@ export default function WelcomeHeader() {
           {Array.from({ length: WAVES }, (_, j) => (
             <span
               key={j}
+              ref={j === WAVES - 1 ? lastWave : undefined}
               className="welcome-header__wave"
               style={{ animationDelay: `${waveDelay + j * WAVE_STAGGER_S}s` }}
             >
               👋
             </span>
           ))}
+          {run > REPLAYS_BEFORE_TIP && (
+            <span className="welcome-header__tip">oh someone is having fun</span>
+          )}
         </span>
       </p>
     </header>
