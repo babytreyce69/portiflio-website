@@ -65,7 +65,7 @@ export default function WelcomeHeader() {
             </span>
           ))}
           {run > REPLAYS_BEFORE_TIP && (
-            <span className="welcome-header__tip">oh someone is having fun</span>
+            <span className="welcome-header__tip">ok someone is having fun</span>
           )}
         </span>
       </p>
