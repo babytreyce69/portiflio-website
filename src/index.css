@@ -121,7 +121,7 @@ body {
   .welcome-marquee__track {
     display: flex;
     width: max-content;
-    animation: welcome-marquee-scroll 40s linear infinite;
+    animation: welcome-marquee-scroll 72s linear infinite;
   }
 
   .welcome-marquee__group {
@@ -140,6 +140,11 @@ body {
     letter-spacing: -0.02em;
     white-space: nowrap;
     color: var(--color-cream);
+  }
+
+  .welcome-marquee__waves {
+    display: inline-flex;
+    gap: 0.1em;
   }
 
   .welcome-marquee__wave {

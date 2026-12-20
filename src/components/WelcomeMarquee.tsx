@@ -1,12 +1,19 @@
-const REPEAT = 6
+const REPEAT = 4
+const WAVES = 6
 
 function MarqueeGroup() {
   return (
     <div className="welcome-marquee__group">
       {Array.from({ length: REPEAT }, (_, i) => (
         <span key={i} className="welcome-marquee__item">
-          Welcome
-          <span className="welcome-marquee__wave">👋</span>
+          Well hey there welcome
+          <span className="welcome-marquee__waves">
+            {Array.from({ length: WAVES }, (_, j) => (
+              <span key={j} className="welcome-marquee__wave">
+                👋
+              </span>
+            ))}
+          </span>
         </span>
       ))}
     </div>
@@ -16,7 +23,7 @@ function MarqueeGroup() {
 export default function WelcomeMarquee() {
   return (
     <header className="layout__masthead welcome-marquee">
-      <h2 className="sr-only">Welcome!</h2>
+      <h2 className="sr-only">Well hey there, welcome!</h2>
       {/* The track holds two identical groups so a -50% shift loops seamlessly. */}
       <div className="welcome-marquee__track" aria-hidden="true">
         <MarqueeGroup />
