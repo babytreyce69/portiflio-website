@@ -332,6 +332,7 @@ body {
     position: relative;
     display: block;
     width: 100%;
+    margin: 0;
     padding: 0;
     border: none;
     border-radius: var(--radius-card);
@@ -403,6 +404,45 @@ body {
     pointer-events: none;
     object-fit: contain;
     background: transparent;
+  }
+
+  .work-card__caption {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    max-width: calc(100% - 32px);
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 200ms ease,
+      transform 200ms ease;
+    pointer-events: none;
+  }
+
+  .work-card:hover .work-card__caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (hover: none) {
+    .work-card__caption {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-card__caption {
+      transform: none;
+      transition: opacity 200ms ease;
+    }
   }
 }
 

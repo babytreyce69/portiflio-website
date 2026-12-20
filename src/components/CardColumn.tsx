@@ -14,7 +14,7 @@ const asset = (name: string) =>
 const workCards: WorkCard[] = [
   {
     id: 'mercury',
-    label: 'Mercury Plus',
+    label: 'Upsell banners',
     src: asset('mercury-plus.mp4'),
     poster: asset('mercury-plus-poster.jpg'),
     tone: 'blue',
@@ -23,26 +23,26 @@ const workCards: WorkCard[] = [
   },
   {
     id: 'phones',
-    label: 'Activation flow',
+    label: 'Mobile optimized onboarding',
     src: asset('phones.png'),
     tone: 'purple',
     wide: true,
   },
   {
     id: 'account',
-    label: 'Account upgrade',
+    label: 'Account management redesign',
     src: asset('account.png'),
     tone: 'green',
   },
   {
     id: 'trial',
-    label: 'Free trial',
+    label: 'Free trial upsells',
     src: asset('trial.png'),
     tone: 'peach',
   },
   {
     id: 'dropbox',
-    label: 'Dropbox Business',
+    label: 'Individual to team upsells',
     src: asset('dropbox.png'),
     tone: 'pink',
     wide: true,
@@ -61,7 +61,7 @@ export default function CardColumn() {
 
       <div className="work-grid">
         {workCards.map((card) => (
-          <div
+          <figure
             key={card.id}
             className={`work-card work-card--${card.tone}${
               card.wide ? ' work-card--wide' : ''
@@ -77,16 +77,13 @@ export default function CardColumn() {
                 loop
                 playsInline
                 preload="auto"
-                aria-label={card.label}
+                aria-hidden="true"
               />
             ) : (
-              <img
-                src={card.src}
-                alt={card.label}
-                className="work-card__media"
-              />
+              <img src={card.src} alt="" className="work-card__media" />
             )}
-          </div>
+            <figcaption className="work-card__caption">{card.label}</figcaption>
+          </figure>
         ))}
       </div>
     </section>
