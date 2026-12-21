@@ -68,6 +68,7 @@ export default function CardColumn() {
         index={activeIndex}
         onChange={setActiveIndex}
         onClose={() => setActiveIndex(null)}
+        onReachOut={() => setContactOpen(true)}
       />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </section>

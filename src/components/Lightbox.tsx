@@ -6,6 +6,7 @@ type LightboxProps = {
   index: number | null
   onChange: (index: number) => void
   onClose: () => void
+  onReachOut: () => void
 }
 
 const SWIPE_THRESHOLD = 48
@@ -15,6 +16,7 @@ export default function Lightbox({
   index,
   onChange,
   onClose,
+  onReachOut,
 }: LightboxProps) {
   const dialog = useRef<HTMLDialogElement>(null)
   const touchStartX = useRef<number | null>(null)
@@ -24,7 +26,10 @@ export default function Lightbox({
   useEffect(() => {
     const el = dialog.current
     if (!el) return
-    if (open && !el.open) el.showModal()
+    if (open && !el.open) {
+      el.showModal()
+      el.querySelector<HTMLElement>('.lightbox__close')?.focus()
+    }
     if (!open && el.open) el.close()
   }, [open])
 
@@ -92,6 +97,16 @@ export default function Lightbox({
     >
       {card && index !== null && (
         <>
+          <header className="lightbox__header">
+            <h2 className="lightbox__heading">Portfolio preview</h2>
+            <p className="lightbox__subheading">
+              For a full portfolio feel free to{' '}
+              <button type="button" className="text-link" onClick={onReachOut}>
+                reach out
+              </button>
+            </p>
+          </header>
+
           <button
             type="button"
             className="lightbox__button lightbox__close"
