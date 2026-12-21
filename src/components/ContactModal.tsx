@@ -155,7 +155,14 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
           <div className="contact-modal__row">
             <dt>LinkedIn</dt>
             <dd>
-              <span>{linkedinLabel}</span>
+              <a
+                className="text-link"
+                href={contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {linkedinLabel}
+              </a>
               <a
                 className="contact-modal__action"
                 href={contact.linkedin}
