@@ -16,6 +16,18 @@ export const brandNames: Record<Brand, string> = {
   dropbox: 'Dropbox',
 }
 
+export type Employer = {
+  brand: Brand
+  name: string
+  subtitle: string
+  cardHeight: number
+}
+
+export const employers: Employer[] = [
+  { brand: 'mercury', name: 'Mercury', subtitle: 'Current work', cardHeight: 396 },
+  { brand: 'dropbox', name: 'Dropbox', subtitle: '2021 - 2024', cardHeight: 411 },
+]
+
 export const logo = (brand: Brand) =>
   `${import.meta.env.BASE_URL}assets/logos/${brand}.svg`
 

@@ -1,12 +1,13 @@
-import { useEffect, useRef } from 'react'
-import BioColumn from './components/BioColumn'
-import CardColumn from './components/CardColumn'
-import WelcomeHeader from './components/WelcomeHeader'
+import { useEffect, useState } from 'react'
+import ContactModal from './components/ContactModal'
+import SiteFooter from './components/SiteFooter'
+import TopPanel from './components/TopPanel'
+import WorkSection from './components/WorkSection'
 
 const SELECTION_TONES = ['blue', 'purple', 'green', 'peach', 'pink']
 
 function App() {
-  const layoutRef = useRef<HTMLElement>(null)
+  const [contactOpen, setContactOpen] = useState(false)
 
   useEffect(() => {
     const pickHighlight = () => {
@@ -21,23 +22,12 @@ function App() {
     return () => document.removeEventListener('selectstart', pickHighlight)
   }, [])
 
-  useEffect(() => {
-    const layout = layoutRef.current
-    const bio = layout?.querySelector<HTMLElement>('.bio-column')
-    if (!layout || !bio) return
-
-    const observer = new ResizeObserver(() => {
-      layout.style.setProperty('--bio-height', `${bio.offsetHeight}px`)
-    })
-    observer.observe(bio)
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <main className="layout" ref={layoutRef}>
-      <WelcomeHeader />
-      <BioColumn />
-      <CardColumn />
+    <main className="layout">
+      <TopPanel onContact={() => setContactOpen(true)} />
+      <WorkSection onContact={() => setContactOpen(true)} />
+      <SiteFooter />
+      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </main>
   )
 }
